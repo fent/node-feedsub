@@ -1,8 +1,8 @@
+import { EventEmitter } from 'node:events';
 import zlib from 'node:zlib';
 import { type FeedItem, default as FeedMe } from 'feedme';
 import miniget from 'miniget';
 import NewsEmitter from 'newsemitter';
-import { TypedEmitter } from 'tiny-typed-emitter';
 
 // Used for the skipdays tag.
 const DAYS = [
@@ -19,12 +19,12 @@ type Options = FeedSub.Options;
 type DefaultOptions = FeedSub.DefaultOptions;
 
 interface FeedSubEvents {
-  error: (err: Error) => void;
-  item: (item: FeedItem) => void;
-  items: (items: FeedItem[]) => void;
+  error: [err: Error];
+  item: [item: FeedItem];
+  items: [items: FeedItem[]];
 }
 
-class FeedSub extends TypedEmitter<FeedSubEvents> {
+class FeedSub extends EventEmitter<FeedSubEvents> {
   static FeedSub = FeedSub;
   static default = FeedSub;
   public feed: string;
