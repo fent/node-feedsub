@@ -28,9 +28,9 @@
     "test:package": "mocha --require ts-node/register test/export-test.ts"
   },
   "dependencies": {
-    "feedme": "^2.0.2",
-    "miniget": "^4.2.2",
-    "newsemitter": "^1.0.2"
+    "feedme": "^2.0.7",
+    "miniget": "^4.2.10",
+    "newsemitter": "^1.0.6"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.5.15",

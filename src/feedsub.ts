@@ -29,7 +29,7 @@ class FeedSub extends EventEmitter<FeedSubEvents> {
   static default = FeedSub;
   public feed: string;
   public options: DefaultOptions;
-  public news: NewsEmitter;
+  public news: NewsEmitter<FeedItem[]>;
   public getOpts: miniget.Options & { headers: Record<string, string> };
   private _first: boolean;
   private _intervalid?: NodeJS.Timeout;
@@ -359,7 +359,7 @@ namespace FeedSub {
     autoStart?: boolean;
     emitOnStart?: boolean;
     lastDate?: null | string;
-    history?: string[];
+    history?: FeedItem[][];
     maxHistory?: number;
     skipHours?: boolean;
     hoursToSkip?: number[];
