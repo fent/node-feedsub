@@ -1,4 +1,4 @@
-import assert from 'node:assert';
+import assert from 'node:assert/strict';
 import { join } from 'node:path';
 import nock from 'nock';
 import sinon from 'sinon';
