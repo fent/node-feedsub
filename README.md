@@ -40,7 +40,7 @@ Creates a new instance of FeedSub. `options` defaults to.
   forceInterval: false,
 
   // If true, calls `reader.start()` when initialized.
-  autoStart: false, 
+  autoStart: false,
 
   // Emits items on the very first request.
   // After which, it should consider those items read.
